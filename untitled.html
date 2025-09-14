@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>अमलेन्दु कुमार - कला का भविष्य</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Roboto+Mono:wght@400;700&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;700;900&display=swap');
+
+    :root {
+      --primary-color: #ff4d4d;
+      --secondary-color: #1e90ff;
+      --bg-dark: #0a0a0a;
+      --bg-light: #1c1c1c;
+      --text-light: #e0e0e0;
+      --text-accent: #ffeb3b;
+      --card-bg: rgba(35, 35, 35, 0.6);
+      --border-color: rgba(60, 60, 60, 0.8);
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Noto Sans Devanagari', sans-serif, 'Roboto Mono', monospace;
+      background-color: var(--bg-dark);
+      color: var(--text-light);
+      line-height: 1.8;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    .parallax-section {
+      position: relative;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .parallax-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 150%;
+      background: url('https://via.placeholder.com/1920x1080/000000/1e90ff?text=') center/cover no-repeat;
+      transform: translateY(0);
+      will-change: transform;
+    }
+
+    .header-content {
+      position: relative;
+      z-index: 2;
+      animation: fadeIn 2s ease-in-out;
+      padding: 20px;
+    }
+
+    .header-content h1 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(3rem, 10vw, 6rem);
+      font-weight: 900;
+      color: var(--primary-color);
+      text-shadow: 0 0 20px var(--primary-color), 0 0 40px var(--secondary-color);
+      margin-bottom: 10px;
+    }
+
+    .header-content p {
+      font-size: clamp(1rem, 3vw, 1.8rem);
+      font-weight: 400;
+      color: var(--secondary-color);
+      letter-spacing: 2px;
+    }
+
+    .content-section {
+      padding: 100px 20px;
+      position: relative;
+      z-index: 1;
+      background-color: var(--bg-dark);
+    }
+
+    .card {
+      background: var(--card-bg);
+      backdrop-filter: blur(15px);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 40px;
+      margin: 40px auto;
+      max-width: 1000px;
+      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+      transform: translateY(50px);
+      opacity: 0;
+      transition: transform 1s ease-out, opacity 1s ease-out;
+    }
+
+    .card.in-view {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    h2 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 700;
+      text-align: center;
+      color: var(--text-light);
+      margin-bottom: 40px;
+      text-shadow: 0 0 10px var(--secondary-color);
+    }
+
+    .intro-text p {
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      text-align: center;
+      line-height: 1.8;
+      color: var(--text-light);
+    }
+
+    .timeline-container {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 30px;
+      margin-top: 40px;
+    }
+
+    .timeline-item {
+      background: rgba(40, 40, 40, 0.8);
+      border: 1px solid var(--border-color);
+      border-radius: 15px;
+      padding: 25px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      position: relative;
+    }
+
+    .timeline-item:hover {
+      transform: scale(1.02);
+      box-shadow: 0 0 20px var(--primary-color);
+    }
+
+    .timeline-item h3 {
+      font-size: 1.5rem;
+      margin-top: 0;
+      color: var(--text-accent);
+    }
+
+    .timeline-item p {
+      margin: 0;
+      color: var(--text-light);
+    }
+
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      margin-top: 40px;
+    }
+
+    .media-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: 20px;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.4);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .media-item:hover {
+      transform: scale(1.03);
+      box-shadow: 0 0 30px var(--secondary-color);
+    }
+
+    .media-item img, .media-item video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    footer {
+      background: var(--bg-light);
+      color: var(--text-light);
+      padding: 30px;
+      margin-top: 0;
+      border-top: 2px solid var(--primary-color);
+      text-align: center;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @media (max-width: 768px) {
+      .card {
+        padding: 20px;
+      }
+      .timeline-container {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="parallax-section">
+  <div class="parallax-bg" style="background-image: url('uploaded:1000244254.jpg');"></div>
+  <div class="header-content">
+    <h1>अमलेन्दु कुमार</h1>
+    <p>कला का भविष्य</p>
+  </div>
+</div>
+
+<div class="content-section">
+  <div class="card" id="intro-card">
+    <h2>जीवन परिचय</h2>
+    <div class="intro-text">
+      <p><b>अमलेन्दु कुमार</b> का जन्म <b>बारहिया, लखीसराय (बिहार)</b> में हुआ। बचपन से ही वे न केवल एक साधारण छात्र बल्कि एक उत्साही कलाकार भी थे, जो अपनी अद्भुत प्रतिभा और लगन से नाटक और कला के क्षेत्र में अपनी पहचान बनाने के लिए समर्पित थे। उन्होंने अपनी कला के माध्यम से जिला, मंडल और राज्य स्तर पर कई पुरस्कार और सम्मान अर्जित किए, जिससे वे अपने क्षेत्र में एक प्रेरणास्रोत बन गए।</p>
+    </div>
+  </div>
+
+  <div class="card" id="timeline-card">
+    <h2>🏆 उपलब्धियों की समयरेखा</h2>
+    <div class="timeline-container">
+      <div class="timeline-item">
+        <h3>2021</h3>
+        <p>स्कूल स्तर पर निबंध और वाद-विवाद प्रतियोगिताओं में उत्कृष्ट प्रदर्शन, जिसने उनकी साहित्यिक प्रतिभा को उजागर किया।</p>
+      </div>
+      <div class="timeline-item">
+        <h3>2022</h3>
+        <p>जिलास्तरीय कला उत्सव में नाटक श्रेणी में शानदार सफलता, जिसने उन्हें अपने जिले में एक युवा कलाकार के रूप में पहचान दिलाई।</p>
+      </div>
+      <div class="timeline-item">
+        <h3>2023</h3>
+        <p>क्षेत्रीय प्रतियोगिताओं में लगातार विजयी रहे और नाट्य अभिनय से अपनी एक विशेष पहचान बनाई, जिससे उनके प्रशंसक बढ़ने लगे।</p>
+      </div>
+      <div class="timeline-item">
+        <h3>2024</h3>
+        <p>हिंदी दिवस प्रतियोगिता और अन्य सांस्कृतिक कार्यक्रमों में प्रथम स्थान प्राप्त कर अपनी बहुमुखी प्रतिभा का परिचय दिया।</p>
+      </div>
+      <div class="timeline-item">
+        <h3>2025</h3>
+        <p>लखीसराय हिंदी दिवस निबंध प्रतियोगिता के विजेता। अशोकधाम महोत्सव और अन्य बड़े आयोजनों में सक्रिय योगदान, कला के प्रति उनके समर्पण का प्रतीक।</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" id="media-card">
+    <h2>🎭 कला और प्रदर्शन की झलक</h2>
+    <div class="media-grid">
+      <div class="media-item">
+        <video controls>
+          <source src="uploaded:1000244246.mp4" type="video/mp4">
+          आपका ब्राउज़र वीडियो सपोर्ट नहीं करता।
+        </video>
+      </div>
+      <div class="media-item">
+        <video controls>
+          <source src="uploaded:1000244255.mp4" type="video/mp4">
+          आपका ब्राउज़र वीडियो सपोर्ट नहीं करता।
+        </video>
+      </div>
+      <div class="media-item">
+        <img src="uploaded:1000244253.jpg" alt="अमलेन्दु कुमार का नाटक प्रदर्शन">
+      </div>
+      <div class="media-item">
+        <img src="uploaded:1000244254.jpg" alt="अमलेन्दु कुमार की एक और प्रस्तुति">
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  ✨ "कला केवल मंच तक सीमित नहीं, यह समाज को दिशा देती है।" ✨
+  <br>– अमलेन्दु कुमार
+</footer>
+
+<script>
+  // JavaScript for parallax and fade-in effect
+  document.addEventListener('DOMContentLoaded', () => {
+    const parallaxBg = document.querySelector('.parallax-bg');
+    window.addEventListener('scroll', () => {
+      let scrollPosition = window.pageYOffset;
+      parallaxBg.style.transform = `translateY(${scrollPosition * 0.5}px)`;
+    });
+
+    const observerOptions = {
+      root: null,
+      rootMargin: '0px',
+      threshold: 0.2
+    };
+
+    const observer = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+
+    const cards = document.querySelectorAll('.card');
+    cards.forEach(card => observer.observe(card));
+  });
+</script>
+
+</body>
+</html>
